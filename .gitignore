@@ -1,0 +1,17 @@
+# Ignore video files
+*.mp4
+*.avi
+*.mov
+
+# Ignore PyCharm project settings
+.idea/
+
+# Ignore virtual environment
+.venv/
+
+# Ignore generated output frames
+output_frames/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
