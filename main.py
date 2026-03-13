@@ -4,6 +4,10 @@ from scenedetect import open_video, SceneManager
 from scenedetect.detectors import ContentDetector
 import json
 import mediapipe as mp
+from feature_extractor import generate_features
+from shot_matcher import match_actors
+from visualize_matches import draw_matches_window
+from euclidean_matcher import match_actors_euclidean
 
 VIDEO_PATH = "input_video.mp4"
 OUTPUT_DIR = "output_frames"
@@ -45,7 +49,8 @@ VisionRunningMode = mp.tasks.vision.RunningMode
 
 options = PoseLandmarkerOptions(
     base_options=BaseOptions(model_asset_path='pose_landmarker_lite.task'),
-    running_mode=VisionRunningMode.IMAGE
+    running_mode=VisionRunningMode.IMAGE,
+    num_poses=4
 )
 pose_landmarker = PoseLandmarker.create_from_options(options)
 print("PoseLandmarker model loaded successfully!")
@@ -85,3 +90,11 @@ for filename in os.listdir(OUTPUT_DIR):
 with open("pose_data.json", "w") as f:
     json.dump(pose_data, f, indent=2)
 print("Pose keypoints extraction completed! Data saved to pose_data.json")
+
+generate_features()
+
+match_actors()
+match_actors_euclidean()
+
+print("Visualizing matches...")
+draw_matches_window()
