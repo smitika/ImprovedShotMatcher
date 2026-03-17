@@ -4,31 +4,33 @@ from scipy.optimize import linear_sum_assignment
 
 MAX_MATCH_COST = 7
 
-
 def weighted_distance(f1, f2):
 
     f1 = np.array(f1, dtype=float)
     f2 = np.array(f2, dtype=float)
 
+    # HARD spatial constraint (prevents actor swaps)
+    horizontal_shift = abs(f1[0] - f2[0])
+    if horizontal_shift > 0.65:
+        return 12
+
     # Feature weights
-    # [center_x, center_y, hip_width, torso_height, orientation, arm_extension]
     weights = np.array([2.0, 2.0, 1.0, 1.0, 0.8, 0.6])
 
     pose_cost = np.sqrt(np.sum(weights * (f1 - f2) ** 2))
 
-    # spatial distance between actor centers
+    # spatial distance
     spatial_dist = np.sqrt((f1[0] - f2[0])**2 + (f1[1] - f2[1])**2)
 
     # mild horizontal constraint
-    side_penalty = abs(f1[0] - f2[0]) * 2
+    side_penalty = horizontal_shift * 2
 
-    # mild orientation difference penalty
-    orientation_diff = abs(f1[4] - f2[4])
-    orientation_penalty = orientation_diff * 1.5
+    # orientation difference
+    orientation_penalty = abs(f1[4] - f2[4]) * 1.5
 
     total_cost = pose_cost + spatial_dist + side_penalty + orientation_penalty
 
-    return min(total_cost, 12)
+    return min(float(total_cost), 12)
 
 
 def build_cost_matrix(actors_a, actors_b):

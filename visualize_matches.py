@@ -1,3 +1,4 @@
+
 import cv2
 import json
 
@@ -17,6 +18,9 @@ def draw_matches(canvas, match_list, actorsA, actorsB, w1, h1, w2, h2):
 
         a = m["frame_A_actor"]
         b = m["frame_B_actor"]
+
+        if a >= len(actorsA) or b >= len(actorsB):
+            continue
 
         x1 = int(actorsA[a][0] * DISPLAY_WIDTH)
         y1 = int(actorsA[a][1] * DISPLAY_HEIGHT)
