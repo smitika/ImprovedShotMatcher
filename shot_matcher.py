@@ -83,19 +83,16 @@ def match_actors():
 
                 cost = float(cost_matrix[r][c])
 
-                valid = cost < MAX_MATCH_COST
-
                 matches_output[f"shot_{shot_id}"].append({
                     "frame_A_actor": int(r),
                     "frame_B_actor": int(c),
-                    "cost": cost,
-                    "valid_match": valid
+                    "cost": cost
                 })
 
     with open("actor_matches_hungarian.json", "w") as f:
         json.dump(matches_output, f, indent=2)
 
-    print("Actor matching completed!")
+    print("Hungarian matching (improved) completed")
     print("Saved to actor_matches_hungarian.json")
 
 

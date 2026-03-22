@@ -9,7 +9,7 @@ from shot_matcher import match_actors
 from visualize_matches import draw_matches_window
 from evaluate_matchers import plot
 
-VIDEO_PATH = "input_video2.mp4"
+VIDEO_PATH = "input_video.mp4"
 OUTPUT_DIR = "output_frames"
 
 

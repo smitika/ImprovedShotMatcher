@@ -2,7 +2,8 @@ import json
 import numpy as np
 import matplotlib.pyplot as plt
 
-THRESHOLD = 7
+THRESHOLD_EUCLIDEAN = 0.22
+THRESHOLD_HUNGARIAN = 7
 
 
 def load_matches(file):
@@ -10,7 +11,7 @@ def load_matches(file):
         return json.load(f)
 
 
-def compute_metrics(matches):
+def compute_metrics(matches, method):
 
     total_matches = 0
     accepted = 0
@@ -32,7 +33,12 @@ def compute_metrics(matches):
             shot_total += cost
             all_costs.append(cost)
 
-            if cost < THRESHOLD:
+            if method == "euclidean":
+                valid = cost < THRESHOLD_EUCLIDEAN
+            else:
+                valid = cost < THRESHOLD_HUNGARIAN
+
+            if valid:
                 accepted += 1
                 valid_costs.append(cost)
             else:
@@ -61,8 +67,8 @@ def plot():
     hungarian = load_matches("actor_matches_hungarian.json")
 
     # Compute metrics
-    e_metrics = compute_metrics(euclidean)
-    h_metrics = compute_metrics(hungarian)
+    e_metrics = compute_metrics(euclidean, "euclidean")
+    h_metrics = compute_metrics(hungarian, "hungarian")
 
     print("\n===== NUMERIC RESULTS =====\n")
 
@@ -71,6 +77,28 @@ def plot():
 
     print("\nHungarian Matching")
     print(h_metrics)
+
+    # ✅ ADD THIS BLOCK HERE (for Euclidean threshold selection)
+    all_costs = e_metrics["all_costs"]
+
+    print("\n===== EUCLIDEAN COST ANALYSIS =====")
+    print("Min:", min(all_costs))
+    print("Max:", max(all_costs))
+    print("Mean:", np.mean(all_costs))
+
+    suggested_threshold = np.percentile(all_costs, 70)
+    print("Suggested Threshold (70th percentile):", suggested_threshold)
+
+    print("\n===== HUNGARIAN COST ANALYSIS =====")
+
+    h_costs = h_metrics["all_costs"]
+
+    print("Min:", min(h_costs))
+    print("Max:", max(h_costs))
+    print("Mean:", np.mean(h_costs))
+
+    suggested_h_threshold = np.percentile(h_costs, 70)
+    print("Suggested Hungarian Threshold:", suggested_h_threshold)
 
     methods = ["Euclidean", "Hungarian"]
 
@@ -124,6 +152,8 @@ def plot():
 
     plt.hist(e_metrics["all_costs"], bins=10, alpha=0.6, label="Euclidean")
     plt.hist(h_metrics["all_costs"], bins=10, alpha=0.6, label="Hungarian")
+
+    plt.xlim(0, 13)
 
     plt.title("Matching Cost Distribution")
     plt.xlabel("Matching Cost")

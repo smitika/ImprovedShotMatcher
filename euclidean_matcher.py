@@ -1,15 +1,14 @@
 import json
 import numpy as np
 
-MAX_MATCH_COST = 7
-
 
 def euclidean_distance(f1, f2):
 
     f1 = np.array(f1, dtype=float)
     f2 = np.array(f2, dtype=float)
 
-    return np.linalg.norm(f1 - f2)
+    # Use ONLY first two features (x, y)
+    return np.linalg.norm(f1[:2] - f2[:2])
 
 
 def match_actors_euclidean():
@@ -60,14 +59,13 @@ def match_actors_euclidean():
                 matches_output[f"shot_{shot_id}"].append({
                     "frame_A_actor": int(a_idx),
                     "frame_B_actor": int(best_match),
-                    "cost": float(best_cost),
-                    "valid_match": bool(best_cost < MAX_MATCH_COST)
+                    "cost": float(best_cost)
                 })
 
     with open("actor_matches_euclidean.json", "w") as f:
         json.dump(matches_output, f, indent=2)
 
-    print("Euclidean baseline matching completed")
+    print("Euclidean baseline matching (position-only) completed")
     print("Saved to actor_matches_euclidean.json")
 
 

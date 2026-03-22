@@ -1,4 +1,3 @@
-
 import cv2
 import json
 
@@ -7,12 +6,40 @@ FRAMES_FOLDER = "output_frames/"
 DISPLAY_WIDTH = 700
 DISPLAY_HEIGHT = 400
 
+THRESHOLD_EUCLIDEAN = 0.22
+THRESHOLD_HUNGARIAN = 7
+
 
 def resize_frame(img):
     return cv2.resize(img, (DISPLAY_WIDTH, DISPLAY_HEIGHT))
 
 
-def draw_matches(canvas, match_list, actorsA, actorsB, w1, h1, w2, h2):
+def get_color_and_label(cost, method):
+
+    if method == "euclidean":
+
+        if cost <= 0.10:
+            return (0, 255, 0), "STRONG"      # Green
+        elif cost <= 0.18:
+            return (0, 255, 255), "MODERATE"  # Yellow
+        elif cost <= THRESHOLD_EUCLIDEAN:
+            return (0, 165, 255), "WEAK"      # Orange
+        else:
+            return (0, 0, 255), "STRONG"      # Red
+
+    else:  # Hungarian
+
+        if cost <= 2:
+            return (0, 255, 0), "STRONG"
+        elif cost <= 5:
+            return (0, 255, 255), "MODERATE"
+        elif cost <= THRESHOLD_HUNGARIAN:
+            return (0, 165, 255), "WEAK"
+        else:
+            return (0, 0, 255), "STRONG"
+
+
+def draw_matches(canvas, match_list, actorsA, actorsB, method):
 
     for m in match_list:
 
@@ -30,25 +57,30 @@ def draw_matches(canvas, match_list, actorsA, actorsB, w1, h1, w2, h2):
 
         cost = m["cost"]
 
-        if cost < 2:
-            color = (0, 255, 0)
-        elif cost < 5:
-            color = (0, 255, 255)
-        elif cost < 7:
-            color = (0, 165, 255)
-        else:
-            color = (0, 0, 255)
+        # Get color + strength label
+        color, strength = get_color_and_label(cost, method)
 
+        # Validity based on threshold
+        if method == "euclidean":
+            valid = cost < THRESHOLD_EUCLIDEAN
+        else:
+            valid = cost < THRESHOLD_HUNGARIAN
+
+        label = "VALID" if valid else "REJECT"
+
+        # Draw points
         cv2.circle(canvas, (x1, y1), 6, color, -1)
         cv2.circle(canvas, (x2, y2), 6, color, -1)
 
+        # Draw line
         cv2.line(canvas, (x1, y1), (x2, y2), color, 2)
 
+        # Show cost + strength + validity
         cv2.putText(canvas,
-                    f"{cost:.2f}",
+                    f"{cost:.2f} ({strength}, {label})",
                     (x1, y1 - 10),
                     cv2.FONT_HERSHEY_SIMPLEX,
-                    0.6,
+                    0.5,
                     color,
                     2)
 
@@ -93,10 +125,7 @@ def draw_matches_window():
             euclidean[shot],
             actorsA,
             actorsB,
-            DISPLAY_WIDTH,
-            DISPLAY_HEIGHT,
-            DISPLAY_WIDTH,
-            DISPLAY_HEIGHT
+            "euclidean"
         )
 
         canvas_hung = draw_matches(
@@ -104,13 +133,9 @@ def draw_matches_window():
             hungarian[shot],
             actorsA,
             actorsB,
-            DISPLAY_WIDTH,
-            DISPLAY_HEIGHT,
-            DISPLAY_WIDTH,
-            DISPLAY_HEIGHT
+            "hungarian"
         )
 
-        # Add labels
         cv2.putText(canvas_euclid,
                     "EUCLIDEAN BASELINE",
                     (20, 30),
@@ -134,6 +159,23 @@ def draw_matches_window():
                  (DISPLAY_WIDTH * 2, DISPLAY_HEIGHT),
                  (255, 255, 255),
                  2)
+
+        # Updated Legend
+        cv2.putText(comparison,
+                    "Green: Strong | Yellow: Moderate | Orange: Weak | Red: Reject",
+                    (20, DISPLAY_HEIGHT * 2 - 40),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6,
+                    (255, 255, 255),
+                    2)
+
+        cv2.putText(comparison,
+                    "Label shows: (Strength, VALID/REJECT)",
+                    (20, DISPLAY_HEIGHT * 2 - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6,
+                    (255, 255, 255),
+                    2)
 
         cv2.namedWindow("ShotMatcher Comparison", cv2.WINDOW_NORMAL)
         cv2.imshow("ShotMatcher Comparison", comparison)

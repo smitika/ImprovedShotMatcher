@@ -3,7 +3,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 6.294635243229831,
+      "cost": 0.10818688599784557,
       "valid_match": true
     }
   ],
@@ -11,23 +11,23 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 25.01611817517582,
-      "valid_match": false
+      "cost": 0.09779044270543318,
+      "valid_match": true
     }
   ],
   "shot_3": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 7.795918000809267,
-      "valid_match": false
+      "cost": 0.029591240987181373,
+      "valid_match": true
     }
   ],
   "shot_4": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 0.49934548146239854,
+      "cost": 0.284051296284472,
       "valid_match": true
     }
   ],
@@ -35,7 +35,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 6.390790557595437,
+      "cost": 0.2607124619707853,
       "valid_match": true
     }
   ],
@@ -43,7 +43,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 0.5062160196026818,
+      "cost": 0.0026217704682963026,
       "valid_match": true
     }
   ],
@@ -51,7 +51,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 6.012570551777944,
+      "cost": 0.2065130079452679,
       "valid_match": true
     }
   ],
@@ -59,7 +59,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 5.797884498473072,
+      "cost": 0.23062550035244112,
       "valid_match": true
     }
   ],
@@ -67,7 +67,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 5.388906789129795,
+      "cost": 0.18284334436110528,
       "valid_match": true
     }
   ],
@@ -75,7 +75,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 2.5751948374466567,
+      "cost": 0.2610779197330612,
       "valid_match": true
     }
   ],
@@ -83,7 +83,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 6.069735483789629,
+      "cost": 0.21499396264014192,
       "valid_match": true
     }
   ],
@@ -91,15 +91,21 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 5.921651780198119,
+      "cost": 0.016169180354366583,
       "valid_match": true
     }
   ],
   "shot_13": [
     {
       "frame_A_actor": 0,
+      "frame_B_actor": 1,
+      "cost": 0.20690964248874755,
+      "valid_match": true
+    },
+    {
+      "frame_A_actor": 1,
       "frame_B_actor": 0,
-      "cost": 6.059603004612273,
+      "cost": 0.2589907015116779,
       "valid_match": true
     }
   ],
@@ -107,7 +113,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 6.135154596602871,
+      "cost": 0.10425228399424301,
       "valid_match": true
     }
   ],
@@ -115,31 +121,7 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 6.067556082738987,
-      "valid_match": true
-    }
-  ],
-  "shot_16": [
-    {
-      "frame_A_actor": 0,
-      "frame_B_actor": 0,
-      "cost": 5.9864103554203885,
-      "valid_match": true
-    }
-  ],
-  "shot_17": [
-    {
-      "frame_A_actor": 0,
-      "frame_B_actor": 0,
-      "cost": 0.43252673127331825,
-      "valid_match": true
-    }
-  ],
-  "shot_18": [
-    {
-      "frame_A_actor": 0,
-      "frame_B_actor": 0,
-      "cost": 0.5341378461505448,
+      "cost": 0.1400940733504919,
       "valid_match": true
     }
   ]

@@ -3,144 +3,110 @@
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 4.0
     }
   ],
   "shot_2": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 12.0
     }
   ],
   "shot_3": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 2.0
     }
   ],
   "shot_4": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 0.0,
-      "valid_match": true
+      "cost": 1.0
     }
   ],
   "shot_5": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 12.0
     }
   ],
   "shot_6": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 0.0,
-      "valid_match": true
+      "cost": 12.0
     }
   ],
   "shot_7": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 6.0
     }
   ],
   "shot_8": [
     {
-      "frame_A_actor": 0,
+      "frame_A_actor": 1,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 8.0
     }
   ],
   "shot_9": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 12.0
     }
   ],
   "shot_10": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 5.0,
-      "valid_match": true
+      "cost": 12.0
     }
   ],
   "shot_11": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 1.0
     }
   ],
   "shot_12": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 12.0
     }
   ],
   "shot_13": [
     {
       "frame_A_actor": 0,
+      "frame_B_actor": 1,
+      "cost": 12.0
+    },
+    {
+      "frame_A_actor": 1,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 1.0
     }
   ],
   "shot_14": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
+      "cost": 12.0
     }
   ],
   "shot_15": [
     {
       "frame_A_actor": 0,
       "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
-    }
-  ],
-  "shot_16": [
-    {
-      "frame_A_actor": 0,
-      "frame_B_actor": 0,
-      "cost": 12.0,
-      "valid_match": false
-    }
-  ],
-  "shot_17": [
-    {
-      "frame_A_actor": 0,
-      "frame_B_actor": 0,
-      "cost": 0.0,
-      "valid_match": true
-    }
-  ],
-  "shot_18": [
-    {
-      "frame_A_actor": 0,
-      "frame_B_actor": 0,
-      "cost": 0.0,
-      "valid_match": true
+      "cost": 12.0
     }
   ]
 }
